@@ -2,7 +2,8 @@ import 'package:blog_app/core/theme/app_pallete.dart';
 import 'package:flutter/material.dart';
 
 class AuthGradientButton extends StatelessWidget {
-  const AuthGradientButton({super.key});
+  final String buttonText;
+  const AuthGradientButton({super.key, required this.buttonText});
 
   @override
   Widget build(BuildContext context) {
@@ -11,9 +12,9 @@ class AuthGradientButton extends StatelessWidget {
         gradient: LinearGradient(
           colors: [AppPallete.gradient1, AppPallete.gradient2],
           begin: Alignment.bottomLeft,
-          end: Alignment.topRight
+          end: Alignment.topRight,
         ),
-        borderRadius: BorderRadius.circular(7)
+        borderRadius: BorderRadius.circular(7),
       ),
       child: ElevatedButton(
         onPressed: () {},
@@ -23,9 +24,9 @@ class AuthGradientButton extends StatelessWidget {
           shadowColor: AppPallete.transparentColor,
         ),
 
-        child: const Text(
-          "Sign Up",
-          style: TextStyle(fontSize: 21, fontWeight: FontWeight.w600),
+        child: Text(
+          buttonText,
+          style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600),
         ),
       ),
     );
