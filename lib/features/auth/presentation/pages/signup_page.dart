@@ -5,6 +5,9 @@ import 'package:blog_app/features/auth/presentation/widgets/auth_gradient_button
 import 'package:flutter/material.dart';
 
 class SignupPage extends StatefulWidget {
+  // ignore: strict_top_level_inference
+  static route() => MaterialPageRoute(builder: (context) => const SigninPage());
+
   const SignupPage({super.key});
 
   @override
@@ -28,6 +31,14 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: GestureDetector(
+          onTap: () => Navigator.push(context, SignupPage.route()),
+          child: Container(
+            margin: EdgeInsets.only(top: 20, left: 20),
+            child: Icon(Icons.arrow_back_ios_new)),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(15.0),
         child: Form(
@@ -53,10 +64,7 @@ class _SignupPageState extends State<SignupPage> {
               const AuthGradientButton(buttonText: 'Sign up'),
               const SizedBox(height: 20),
               GestureDetector(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => SigninPage()),
-                ),
+                onTap: () => Navigator.push(context, SignupPage.route()),
                 child: RichText(
                   text: TextSpan(
                     text: 'Already have an account? ',

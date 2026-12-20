@@ -5,6 +5,8 @@ import 'package:blog_app/features/auth/presentation/widgets/auth_gradient_button
 import 'package:flutter/material.dart';
 
 class SigninPage extends StatefulWidget {
+  // ignore: strict_top_level_inference
+  static route() => MaterialPageRoute(builder: (context) => const SignupPage());
   const SigninPage({super.key});
 
   @override
@@ -51,7 +53,8 @@ class _SigninPageState extends State<SigninPage> {
               GestureDetector(
                 onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => SignupPage()),
+                  SigninPage.route()
+                  
                 ),
                 child: RichText(
                   text: TextSpan(
