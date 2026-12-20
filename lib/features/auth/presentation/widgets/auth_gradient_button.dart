@@ -8,6 +8,8 @@ class AuthGradientButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 55,
+      width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [AppPallete.gradient1, AppPallete.gradient2],

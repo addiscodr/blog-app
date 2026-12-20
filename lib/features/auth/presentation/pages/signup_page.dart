@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 class SignupPage extends StatefulWidget {
   // ignore: strict_top_level_inference
-  static route() => MaterialPageRoute(builder: (context) => const SigninPage());
+  static route() => MaterialPageRoute(builder: (context) => const SignupPage());
 
   const SignupPage({super.key});
 
@@ -18,6 +18,7 @@ class _SignupPageState extends State<SignupPage> {
   final usernameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -28,61 +29,104 @@ class _SignupPageState extends State<SignupPage> {
     super.dispose();
   }
 
+  void navigateToSignin() {
+    Navigator.pushReplacement(context, SigninPage.route());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: GestureDetector(
-          onTap: () => Navigator.push(context, SignupPage.route()),
-          child: Container(
-            margin: EdgeInsets.only(top: 20, left: 20),
-            child: Icon(Icons.arrow_back_ios_new)),
+        leading: IconButton(
+          onPressed: () => Navigator.pushReplacement(context, SigninPage.route()),
+          icon: const Icon(Icons.arrow_back_ios_new),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(15.0),
-        child: Form(
-          key: formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                "Sign Up.",
-                style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 30),
-              AuthField(hintText: 'Username', controller: usernameController),
-              const SizedBox(height: 15),
-              AuthField(hintText: 'Email', controller: emailController),
-              const SizedBox(height: 15),
-              AuthField(
-                hintText: 'Password',
-                controller: passwordController,
-                isObscureText: true,
-              ),
-              const SizedBox(height: 20),
-              const AuthGradientButton(buttonText: 'Sign up'),
-              const SizedBox(height: 20),
-              GestureDetector(
-                onTap: () => Navigator.push(context, SignupPage.route()),
-                child: RichText(
-                  text: TextSpan(
-                    text: 'Already have an account? ',
-                    style: Theme.of(context).textTheme.titleMedium,
-                    children: [
-                      TextSpan(
-                        text: 'Sign In',
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: AppPallete.gradient2,
-                              fontWeight: FontWeight.bold,
-                            ),
+
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 450),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 20),
+
+                    const Text(
+                      'Create Account',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 38,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Text(
+                      'Join us and start sharing your stories.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyLarge?.copyWith(color: Colors.grey),
+                    ),
+
+                    const SizedBox(height: 40),
+
+                    AuthField(
+                      hintText: 'Username',
+                      controller: usernameController,
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    AuthField(hintText: 'Email', controller: emailController),
+
+                    const SizedBox(height: 20),
+
+                    AuthField(
+                      hintText: 'Password',
+                      controller: passwordController,
+                      isObscureText: true,
+                    ),
+
+                    const SizedBox(height: 30),
+
+                    const AuthGradientButton(buttonText: 'Sign Up'),
+
+                    const SizedBox(height: 25),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Already have an account? ',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+
+                        GestureDetector(
+                          onTap: navigateToSignin,
+                          child: Text(
+                            'Sign In',
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: AppPallete.gradient2,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 20),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
